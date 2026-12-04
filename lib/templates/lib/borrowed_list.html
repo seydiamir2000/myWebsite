@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+
+{% block body %}
+
+<div class="container">
+    <h2>Borrowed Books</h2>
+
+    <table class="table">
+        <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrow Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for borrow in borrows %}
+        <tr>
+            <td>{{ borrow.book.title }}</td>
+            <td>{{ borrow.member.name }}</td>
+            <td>{{ borrow.borrow_date }}</td>
+            <td>
+                <a href="{% url 'lib:return_book' borrow.id %}">Return</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+{% endblock %}

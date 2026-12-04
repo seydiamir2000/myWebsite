@@ -1,0 +1,10 @@
+{% extends '_base.html' %}
+{% block body %}
+	<div class="container">
+    <form class="card" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+    <button type="submit" class="bg-body-secondary">save</button>
+    </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "_base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+<h3 class="mb-3">Library Books</h3>
+
+<table class="table table-striped table-hover table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Writer</th>
+            <th>Status</th>
+            <th>Borrowed By</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for book in books %}
+        <tr>
+
+            <td>{{ book.code }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.writer }}</td>
+
+            {% if book.isbn%}
+                <td>
+                    <span class="badge bg-success">Available</span>
+                </td>
+                <td>-</td>
+
+            {% else %}
+                <td>
+                    <span class="badge bg-danger">Borrowed</span>
+                </td>
+                <td>
+                    {% for b in book.borrow_set.all %}
+                        {% if not b.returned %}
+                            <span class="fw-bold text-primary">
+                                {{ b.member.name }}
+                            </span>
+                        {% endif %}
+                    {% endfor %}
+                </td>
+            {% endif %}
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
